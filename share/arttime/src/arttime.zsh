@@ -330,6 +330,9 @@ and jump directly to the section on "Date input formats".
 
 3) Multiple and/or pattern of repeating goals:
     10s;20s (10 seconds and 20 seconds from now)
+    Multiple goal times can be set with a separating ';', e.g.
+    '10m;1h;25s' which is the same as '25s;10m;1h' because it counts
+    each listed time from the time when it was submitted.
     10s;20s;1PM (10 seconds and 20 seconds from now, at 1PM in local time zone)
     10s;loop, 10s;sprint (every 10 seconds, repeat forever)
     10s;loop4, 10s;sprint4 (after 10 seconds, sprint 4 times)
@@ -387,6 +390,9 @@ and jump directly to the section on "Date input formats".
 
 3) Multiple and/or pattern of repeating goals:
     10s;20s (10 seconds and 20 seconds from now)
+    Multiple goal times can be set with a separating ';', e.g.
+    '10m;1h;25s' which is the same as '25s;10m;1h' because it counts
+    each listed time from the time when it was submitted.
     10s;20s;1PM (10 seconds and 20 seconds from now, at 1PM in local time zone)
     10s;loop, 10s;sprint (every 10 seconds, repeat forever)
     10s;loop4, 10s;sprint4 (after 10 seconds, sprint 4 times)
