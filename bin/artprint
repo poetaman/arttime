@@ -26,6 +26,7 @@ $(printf "$zparseoptscmd") \
    t:=title_arg \
    s:=subtitle_arg \
    a:=artname_arg \
+   -artdir:=artdir_arg \
    -random=random_arg \
    h=help_arg \
    m=man_arg \
@@ -57,12 +58,14 @@ Usage:
 Option summary:
     -a <name>
         name of a-art file from artdir
+    --artdir <directory>
+        look up art in this directory (default: arttime's collection)
     -t <str>
         title message placed under art
     -s <str>
         sub-title message
     --random
-        select random art from arttime's collection
+        select random art (including tarot-* when --artdir is set)
     --ac <num>
         art color, value between 0-15
     --tc <num>
@@ -175,6 +178,15 @@ if [[ $artname != "" && $randomarg != "" ]]; then
     exit 1
 fi
 
+if (( ${#artdir_arg} )); then
+    artdir="${artdir_arg[-1]}"
+    if [[ ! -d "$artdir" ]]; then
+        print -ru2 -- "Error: not an art directory: $artdir"
+        exit 1
+    fi
+    [[ "$artdir" = /* ]] || artdir="./$artdir"
+fi
+
 if [[ ! -z $debug ]]; then
     tchar="|"
 else
@@ -182,24 +194,20 @@ else
 fi
 
 if [[ ! -z $randomarg ]]; then
-    prevdir=$PWD
-    cd $artdir
-    defaultshuffle=(^tarot-*(.Nnoe['REPLY=$RANDOM']))
-    cd $prevdir
-    defaultart="$defaultshuffle[1]"
-else
-    defaultart="butterfly"
-fi
-
-
-if [[ -z $artname ]]; then
-    artfile="$artdir/$defaultart"
-else
-    if [[ -f "${artname/#\~/$HOME}" ]]; then
-        artfile="${artname/#\~/$HOME}"
+    if (( ${#artdir_arg} )); then
+        defaultshuffle=("$artdir"/*(-.Nnoe['REPLY=$RANDOM']))
     else
-        artfile="$artdir/${artname}"
+        defaultshuffle=("$artdir"/^tarot-*(.Nnoe['REPLY=$RANDOM']))
     fi
+    if (( ! ${#defaultshuffle} )); then
+        print -ru2 -- "Error: no art files to choose from in $artdir"
+        exit 1
+    fi
+    artfile="$defaultshuffle[1]"
+elif [[ ( -z ${artdir_arg[-1]} || $artname = */* ) && -f "${artname/#\~/$HOME}" ]]; then
+    artfile="${artname/#\~/$HOME}"
+else
+    artfile="$artdir/${artname:-butterfly}"
 fi
 
 if [[ ! -f "$artfile" ]]; then

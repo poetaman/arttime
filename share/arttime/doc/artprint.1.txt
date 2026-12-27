@@ -32,6 +32,10 @@ OPTIONS
 
            artdir=<directory_of_arttime>/../share/arttime/textart/
 
+       --artdir <directory>
+           use this directory for named and random art. With --random, all
+           non-hidden files are eligible, including tarot-* and links to files.
+
        -a <name>
            name of a-art file from artdir (default: butterfly)
 
@@ -42,7 +46,7 @@ OPTIONS
            sub-title message (default: none, not printed unless specified)
 
        --random
-           select and display a random art from arttime's collection. When
+           select and display random art from the selected directory. When
            passed, user should not pass option -a.
 
        --ac <num>
