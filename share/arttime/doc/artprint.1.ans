@@ -32,6 +32,10 @@
 
            [36m[1martdir[0m[1m[22m=<directory_of_arttime>/../share/arttime/textart/
 
+       [36m[1m--artdir [35m[4m[22m<directory>[0m
+           use this directory for named and random art. With --random, all
+           non-hidden files are eligible, including tarot-* and links to files.
+
        [36m[1m-a [35m[4m[22m<name>[0m
            name of [36m[1ma-art [0m[1m[22mfile from [36m[1martdir [0m[1m[22m(default: [35m[4mbutterfly[0m[4m[24m)
 
@@ -42,7 +46,7 @@
            sub-title message (default: none, not printed unless specified)
 
        [36m[1m--random[0m
-           select and display a random art from arttime's collection. When
+           select and display random art from the selected directory. When
            passed, user should not pass option [36m[1m-a[0m[1m[22m.
 
        [36m[1m--ac [35m[4m[22m<num>[0m
